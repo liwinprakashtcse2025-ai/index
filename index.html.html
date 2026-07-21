@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Array Sorting Program</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .menu {
+            margin-top: 20px;
+        }
+
+        select,
+        button {
+            margin: 5px;
+            padding: 10px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Array Sorting Program</h2>
+    <label>Enter array elements (comma separated):</label><br>
+    <input type="text" id="arrayInput" placeholder="e.g. 5,3,8,1,2">
+    <br><br>
+
+    <div class="menu">
+        <label for="choice">Choose an option:</label>
+        <select id="choice">
+            <option value="1">1. Sort in Ascending Order</option>
+            <option value="2">2. Sort in Descending Order</option>
+        </select>
+        <button onclick="performAction()">Submit</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        function getArray() {
+            let input = document.getElementById("arrayInput").value;
+            return input.split(",").map(Number);
+        }
+
+        function performAction() {
+            let arr = getArray();
+            let choice = document.getElementById("choice").value;
+
+            if (choice == "1") {
+                arr.sort((a, b) => a - b);
+                document.getElementById("result").innerText = "Ascending Order: " + arr.join(", ");
+            } else if (choice == "2") {
+                arr.sort((a, b) => b - a);
+                document.getElementById("result").innerText = "Descending Order: " + arr.join(", ");
+            } else {
+                document.getElementById("result").innerText = "Invalid Choice! Please try again.";
+            }
+        }
+    </script>
+</body>
+
+</html>
